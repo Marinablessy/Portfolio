@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marina Blessy | Software Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #000000;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 3rem;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            background: #1a1a1a;
+            border-radius: 20px 20px 0 0;
+            margin-top: 2rem;
+            min-height: 100vh;
+        }
+
+        .section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            text-align: center;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,255,255,0.15);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            margin-bottom: 1rem;
+            color: #cccccc;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: #2a2a2a;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+            width: calc(50% - 2rem);
+            position: relative;
+            color: #e0e0e0;
+        }
+
+        .timeline-content h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.05);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Certificate Card with Button */
+        .certificate-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .certificate-card:hover {
+            transform: scale(1.05);
+        }
+
+        .certificate-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .view-cert-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        .view-cert-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: center;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        .modal-placeholder {
+            background: #333;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #4facfe;
+        }
+
+        .modal-title {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Education Section */
+        .education-card {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .education-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-score {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                padding-left: 60px;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .contact-links {
+                gap: 1rem;
+            }
+
+            .contact-links a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .certificate-card {
+                height: 250px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile-img">👩‍💻</div>
+            <h1>PONNURI MARINA BLESSY</h1>
+            <p class="subtitle">B.Tech CSE Student & Software Developer</p>
+            <div class="contact-links">
+                <a href="mailto:marinablessy2005@gmail.com">📧 Email</a>
+                <a href="tel:7013043837">📱 Call</a>
+                <a href="https://www.linkedin.com/in/marina-blessy" target="_blank">💼 LinkedIn</a>
+                <a href="https://www.hackerrank.com/marinablessy2005" target="_blank">💻 HackerRank</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- About Section -->
+            <section class="section">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <p>Motivated and detail-oriented B.Tech CSE student with strong foundational knowledge in multiple programming languages and frameworks. I have a proven ability to build real-world applications and contribute effectively in collaborative environments. Passionate about AI/ML, data analytics, and continuous skill development. I'm a strong communicator, quick learner, and always eager to solve complex problems with innovative solutions.</p>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="section">
+                <h2 class="section-title">Skills & Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Programming Languages</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Web Technologies</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">XML</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools & Databases</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">Qlik Sense</span>
+                            <span class="skill-tag">Android Studio</span>
+                            <span class="skill-tag">Data Bricks</span>
+                            <span class="skill-tag">Excel</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Core Concepts</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">OOPs</span>
+                            <span class="skill-tag">DBMS</span>
+                            <span class="skill-tag">DSA</span>
+                            <span class="skill-tag">Software Engineering</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Emerging Technologies</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">Data Analysis</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">AI</span>
+                            <span class="skill-tag">Cyber Security</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="section">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>🏠 Swachh Ghar</h3>
+                        <p class="project-description">ML-based web application for intelligent cleaning service allocation. Built with advanced algorithms to optimize service distribution and improve efficiency.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">Machine Learning</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>🎓 Procolab</h3>
+                        <p class="project-description">Comprehensive EdTech platform featuring real-time video conferencing and chat functionality. Designed to enhance online learning experiences.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Jitsi API</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>📊 E-commerce Consumer Behavior Dashboard</h3>
+                        <p class="project-description">analyzes e-commerce customer behavior to extract valuable business insights using Python. It includes visualizations and key metrics to help understand customer preferences, sales trends, and product performance.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python 3</span>
+                            <span class="tech-tag">Data Analysis</span>
+                            <span class="tech-tag">Visualization</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="section">
+                <h2 class="section-title">Professional Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>ServiceNow Virtual Internship Program</h3>
+                            <h4>ServiceNow, SmartBridge, AICTE | 2025</h4>
+                            <p>Hands-on experience with ServiceNow platform configuration, automated workflows, and reporting tools, providing insight into enterprise process optimization and AI-driven operations.</p>
+                            <button class="view-cert-btn" onclick="openModal('tejas (2)')">View Certificate</button>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Java Programming Intern</h3>
+                            <h4>Skills Savvy | 2024</h4>
+                            <p>Built Java-based mini projects including an Expense Tracker and Number Guessing Game. Developed strong problem-solving skills and gained hands-on experience with Java programming concepts.</p>
+                            <button class="view-cert-btn" onclick="openModal('tejas (3)')">View Certificate</button>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Admin Intern</h3>
+                            <h4>Logicarts | 2022</h4>
+                            <p>Validated fuel indents and managed ticketing operations efficiently. Collaborated within a team of 5 members ensuring timely issue resolution and smooth operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section class="section">
+                <h2 class="section-title">Achievements & Recognition</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🥉</div>
+                        <h3>3rd Prize - Project Expo</h3>
+                        <p>Tejas 2025 | Anurag University</p>
+                           <button class="view-cert-btn" onclick="openModal('tejas (1)')">View Certificate</button>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏆</div>
+                        <h3>Top 15th Position</h3>
+                        <p>Hackathon Visionova 2025 | Anurag University</p>
+                           <button class="view-cert-btn" onclick="openModal('visionova')">View Certificate</button>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📜</div>
+                        <h3>Multiple Certifications</h3>
+                        <p>Python, DSA, Gen AI, Cyber Security</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-card">
+                    <div class="education-info">
+                        <h3>B.Tech (Computer Science & Engineering)</h3>
+                        <p>Anurag University, Hyderabad | 2022-2026</p>
+                    </div>
+                    <div class="education-score">7.86 CGPA</div>
+                </div>
+                <div class="education-card">
+                    <div class="education-info">
+                        <h3>Intermediate</h3>
+                        <p>SR Junior College, Warangal | 2020-2022</p>
+                    </div>
+                    <div class="education-score">84%</div>
+                </div>
+                <div class="education-card">
+                    <div class="education-info">
+                        <h3>SSC</h3>
+                        <p>Narayana Concept School, Hyderabad | 2020</p>
+                    </div>
+                    <div class="education-score">100%</div>
+                </div>
+            </section>
+
+            <!-- Certifications Section -->
+            <section class="section">
+                <h2 class="section-title">Certifications</h2>
+                <div class="achievements-grid">
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">☕</div>
+                            <h3>Java for beginners: Step-by-step hands-on guide to Java</h3>
+                            <p>Infosys</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('javaForBeginners')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">🗂️</div>
+                            <h3>Data Structures & Algorithms</h3>
+                            <p>Infosys</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('DSA')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">📊</div>
+                            <h3>Data Analysis with Python</h3>
+                            <p>NPTEL</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('DAwithPython')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">🤖</div>
+                            <h3>Generative AI</h3>
+                            <p>PrepInsta</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('Gen-AI')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">🛡️</div>
+                            <h3>Cyber Security & Ethical Hacking</h3>
+                            <p>Infosys</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('CS_AEH')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">☁️</div>
+                            <h3>Cloud Computing Fundamentals</h3>
+                            <p>IBM SkillsBuild</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('CloudIBM')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">🔓</div>
+                            <h3>Ethical Hacker</h3>
+                            <p>Cisco</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('EH_Cisco')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">🐍</div>
+                            <h3>Python Essentials 1</h3>
+                            <p>Cisco</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('PE-1')">Click here to view certificate</button>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-content">
+                            <div class="achievement-icon">🐍</div>
+                            <h3>Python Essentials 2</h3>
+                            <p>Cisco</p>
+                        </div>
+                        <button class="view-cert-btn" onclick="openModal('PE-2')">Click here to view certificate</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificate Modal -->
+            <div id="certificateModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <h3 id="modalTitle" class="modal-title"></h3>
+                    <div id="modalImageContainer">
+                        <!-- Certificate image will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Certificate modal functionality
+        const certificateNames = {
+            'javaForBeginners': 'Java for beginners: Step-by-step hands-on guide to Java',
+            'dataStructures': 'Data Structures & Algorithms',
+            'dataAnalysis': 'Data Analysis with Python',
+            'generativeAI': 'Generative AI',
+            'cyberSecurity': 'Cyber Security & Ethical Hacking',
+            'cloudComputing': 'Cloud Computing Fundamentals',
+            'ethicalHacker': 'Ethical Hacker',
+            'pythonEssentials1': 'Python Essentials 1',
+            'pythonEssentials2': 'Python Essentials 2'
+        };
+
+        function openModal(certId) {
+            const modal = document.getElementById('certificateModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const imageContainer = document.getElementById('modalImageContainer');
+            
+            modalTitle.textContent = certificateNames[certId];
+            
+            // Try to load the actual image, if it fails, show placeholder
+            imageContainer.innerHTML = `
+                <img src="${certId}.png" 
+                     alt="${certificateNames[certId]}" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="modal-placeholder" style="display: none;">
+                    <h3>Certificate Preview</h3>
+                    <p>Certificate image: ${certId}.png</p>
+                    <p>Upload your certificate image with this filename to display it here.</p>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('certificateModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('certificateModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Add smooth scrolling and intersection observer for animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for any anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Add scroll-triggered animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
